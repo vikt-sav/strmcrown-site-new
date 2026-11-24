@@ -12,7 +12,7 @@ lastmod: 2026-09-06
     <h2>技术类书籍</h2>
     <div class="book-card">
       <div class="book-header">
-        <h3>《Python速成指南》</h3>
+        <h3>《Python编程：从入门到实践》</h3>
         <p class="book-author">埃里克·马蒂斯</p>
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 10 из 10">██████████</div>
@@ -22,7 +22,7 @@ lastmod: 2026-09-06
     </div>
     <div class="book-card">
       <div class="book-header">
-        <h3>《算法入门》</h3>
+        <h3>《算法图解》</h3>
         <p class="book-author">阿迪蒂亚·巴德加瓦</p>
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 10 из 10">██████████</div>
@@ -53,7 +53,7 @@ lastmod: 2026-09-06
     </div>
     <div class="book-card">
       <div class="book-header">
-        <h3>《超级智能：路径、危险与策略》</h3>
+        <h3>《超级智能：路线图、危险性与应对策略》</h3>
         <p class="book-author">尼克·博斯特罗姆</p>
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 9 из 10">█████████▒</div>
