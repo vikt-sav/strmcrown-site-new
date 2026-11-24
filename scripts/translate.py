@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Translate Hugo content from Russian to English via the DeepL API.
+"""Translate Hugo content from Russian via the DeepL API.
 
-For every content file *.md (except *.en.md) a matching *.en.md file is
-kept. A JSON cache maps each source file to the hash of the revision it
-was translated from, so unchanged files never hit the API: translations
-are refreshed only when the source changes, and orphaned *.en.md files
-are removed when a source is deleted or renamed.
+For every content file *.md a matching translation file is kept for
+each target language (*.en.md, *.zh.md). A JSON cache maps each source
+file to the hash of the revision each target language was translated
+from, so unchanged files never hit the API: translations are refreshed
+only when the source changes, and orphaned translation files are
+removed when a source is deleted or renamed.
 
 Usage:
     DEEPL_API_KEY=xxxx python scripts/translate.py content
@@ -24,7 +25,13 @@ import urllib.request
 from pathlib import Path
 
 CACHE_NAME = ".translation-cache.json"
+TARGET_LANGS = {
+    "en": "EN-US",
+    "zh": "ZH",
+}
 PH_RE = re.compile(r"<deepl-ph(\d+)>")
+PH_CLOSE_RE = re.compile(r"</deepl-ph\d+>")
+TRANS_FILE_RE = re.compile(r"\.(" + "|".join(TARGET_LANGS) + r")\.md$")
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_LINK_URL_RE = re.compile(r"\]\(([^)\s]+)\)")
@@ -38,8 +45,8 @@ FM_KEYS = ("title", "description")
 
 
 def protect(text: str) -> tuple[str, list[str]]:
-    """Replace non-translatable spans with <deepl-phN> tags that DeepL
-    preserves untouched in html tag_handling mode."""
+    """Replace non-translatable spans with <deepl-phN> tokens that DeepL
+    keeps in place."""
     bag: list[str] = []
 
     def keep(match: "re.Match | str") -> str:
@@ -58,7 +65,7 @@ def restore(text: str, bag: list[str]) -> str:
     opening ones in place but appends auto-closing ones at the end of
     the text. Restore the protected spans from the opening tags and
     drop the stray closing ones."""
-    text = re.sub(r"</deepl-ph\d+>", "", text)
+    text = PH_CLOSE_RE.sub("", text)
     return PH_RE.sub(lambda m: bag[int(m.group(1))], text)
 
 
@@ -69,15 +76,21 @@ NORMALIZE = [
 ]
 
 
-def parse_front_matter(text: str) -> tuple[str, list[tuple[str, str]], str]:
+def replace_all(text: str) -> str:
+    for source, target in NORMALIZE:
+        text = text.replace(source, target)
+    return text
+
+
+def parse_front_matter(text: str) -> tuple[str, list[tuple[str, str]]]:
     match = FM_RE.match(text)
     if not match:
-        return "", [], text
+        return "", []
     lines = []
     for line in match.group(1).splitlines():
         kv = FM_LINE_RE.match(line)
         lines.append((kv.group(1), kv.group(2).strip()) if kv else ("", line))
-    return match.group(1), lines, text[match.end():]
+    return match.group(1), lines
 
 
 def unquote(value: str) -> str:
@@ -90,14 +103,12 @@ def quote(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def translate_texts(key: str, texts: list[str], mock: bool) -> list[str]:
-    if mock:
-        return [t.upper() for t in texts]
+def translate_texts(key: str, texts: list[str], target_lang: str) -> list[str]:
     host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     payload = {
         "text": texts,
         "source_lang": "RU",
-        "target_lang": "EN-US",
+        "target_lang": target_lang,
         "tag_handling": "html",
         "preserve_formatting": True,
     }
@@ -115,15 +126,11 @@ def translate_texts(key: str, texts: list[str], mock: bool) -> list[str]:
     return [item["text"] for item in data["translations"]]
 
 
-def replace_all(text: str) -> str:
-    for source, target in NORMALIZE:
-        text = text.replace(source, target)
-    return text
-
-
-def translate_file(path: Path, key: str, mock: bool) -> None:
+def translate_file(path: Path, key: str, lang: str, target_lang: str,
+                   mock: bool) -> None:
     source = path.read_text(encoding="utf-8")
-    raw_fm, fm_lines, body = parse_front_matter(source)
+    raw_fm, fm_lines = parse_front_matter(source)
+    body = FM_RE.sub("", source, count=1) if FM_RE.match(source) else source
 
     protected, bag = protect(body)
     texts = [protected]
@@ -133,8 +140,13 @@ def translate_file(path: Path, key: str, mock: bool) -> None:
             texts.append(unquote(value))
             requested.append(name)
 
-    results = translate_texts(key, texts, mock)
-    results = [replace_all(restore(result, bag)) for result in results]
+    if mock:
+        results = [text.upper() for text in texts]
+    else:
+        results = [
+            replace_all(restore(result, bag))
+            for result in translate_texts(key, texts, target_lang)
+        ]
     translated_body = results[0].strip("\n")
 
     replacements = {
@@ -154,7 +166,7 @@ def translate_file(path: Path, key: str, mock: bool) -> None:
         rendered_fm = "\n".join(rebuilt)
 
     output = f"---\n{rendered_fm}\n---\n\n{translated_body}\n"
-    path.with_suffix(".en.md").write_text(output, encoding="utf-8")
+    path.with_suffix(f".{lang}.md").write_text(output, encoding="utf-8")
 
 
 def main() -> int:
@@ -174,45 +186,54 @@ def main() -> int:
     cache = {}
     if cache_path.exists():
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    # Migrate the pre-ZH flat cache ({rel: hash}) to per-language form.
+    for rel, value in list(cache.items()):
+        if isinstance(value, str):
+            cache[rel] = {"en": value}
 
     key = os.environ.get("DEEPL_API_KEY", "")
-    sources = sorted(p for p in root.rglob("*.md") if not p.name.endswith(".en.md"))
-    stale = {rel for rel in cache
-             if rel not in {str(p.relative_to(root)) for p in sources}}
+    sources = sorted(p for p in root.rglob("*.md") if not TRANS_FILE_RE.search(p.name))
+    rels = {p.relative_to(root).as_posix() for p in sources}
+    stale = {rel for rel in cache if rel not in rels}
 
     pending = []
     for path in sources:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        rel = str(path.relative_to(root))
-        if cache.get(rel) == digest and path.with_suffix(".en.md").exists():
-            continue
-        pending.append((rel, path, digest))
+        rel = path.relative_to(root).as_posix()
+        entry = cache.setdefault(rel, {})
+        for lang, target_lang in TARGET_LANGS.items():
+            target = path.with_suffix(f".{lang}.md")
+            if entry.get(lang) == digest and target.exists():
+                continue
+            pending.append((rel, path, lang, target_lang, digest))
 
     for rel in stale:
         cache.pop(rel, None)
-    for path in root.rglob("*.en.md"):
-        if not path.with_suffix("").with_suffix(".md").exists():
+    for path in root.rglob("*.md"):
+        if TRANS_FILE_RE.search(path.name) and \
+                not (path.parent / TRANS_FILE_RE.sub(".md", path.name)).exists():
             path.unlink()
             print(f"removed orphan {path}")
 
     if pending and not key and not args.mock:
         print("error: DEEPL_API_KEY is not set, cannot translate "
-              + ", ".join(rel for rel, _, _ in pending), file=sys.stderr)
+              + ", ".join(rel for rel, _, _, _, _ in pending), file=sys.stderr)
         return 1
 
     translated = 0
-    for rel, path, digest in pending:
-        translate_file(path, key, args.mock)
-        cache[rel] = digest
+    for rel, path, lang, target_lang, digest in pending:
+        translate_file(path, key, lang, target_lang, args.mock)
+        cache.setdefault(rel, {})[lang] = digest
         translated += 1
-        print(f"translated {rel}")
+        print(f"translated {rel} -> {lang}")
 
     cache_path.write_text(
         json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    print(f"done: {translated} translated, "
-          f"{len(sources) - translated} up to date, {len(stale)} pruned")
+    total = len(sources) * len(TARGET_LANGS)
+    print(f"done: {translated} translated, {total - translated} up to date, "
+          f"{len(stale)} pruned")
     return 0
 
 

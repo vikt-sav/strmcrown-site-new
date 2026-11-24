@@ -52,6 +52,14 @@ avatar = "/avatar.jpg"
     [languages.en.params]
       description = "Linguist teaching translation and researching LLM systems: multi-agent MT evaluation, RAG, NLP."
 
+  [languages.zh]
+    weight = 3
+    languageCode = "zh-CN"
+    languageName = "中文"
+
+    [languages.zh.params]
+      description = "语言学学者，教授翻译并研究 LLM 系统：多智能体机器翻译评估、RAG、NLP。"
+
 # Меню определено через pageRef, чтобы Hugo сам подставлял префикс языка
 # (/science/ для RU, /en/science/ для EN) и корректно работал подсветка
 # активного пункта в header.html.
@@ -113,5 +121,35 @@ weight = 5
 
 [[languages.en.menu.main]]
 name = "About"
+pageRef = "/about/"
+weight = 6
+
+[[languages.zh.menu.main]]
+name = "科学"
+pageRef = "/science/"
+weight = 1
+
+[[languages.zh.menu.main]]
+name = "项目"
+pageRef = "/programs/"
+weight = 2
+
+[[languages.zh.menu.main]]
+name = "学习"
+pageRef = "/study/"
+weight = 3
+
+[[languages.zh.menu.main]]
+name = "阅读"
+pageRef = "/reading/"
+weight = 4
+
+[[languages.zh.menu.main]]
+name = "竞赛"
+pageRef = "/hacks-contests/"
+weight = 5
+
+[[languages.zh.menu.main]]
+name = "关于"
 pageRef = "/about/"
 weight = 6

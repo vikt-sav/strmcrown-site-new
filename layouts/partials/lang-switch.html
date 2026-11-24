@@ -1,15 +1,19 @@
-{{/* Ссылка на перевод этой страницы; если перевода нет — на главную
-     другого языка. data-pref-lang запоминает ручной выбор, чтобы
+{{/* Плашки всех языков сайта; текущий — некликабельный. Ссылка ведёт
+     на перевод этой страницы, если он есть, иначе на главную этого
+     языка. data-pref-lang запоминает ручной выбор, чтобы
      автоопределение языка по IP больше не перебрасывало посетителя. */}}
-{{ $target := "" }}
+{{ $current := .Site.Language.Lang }}
+{{ $targets := dict }}
 {{ range .AllTranslations }}
-  {{ if ne .Language.Lang $.Site.Language.Lang }}{{ $target = .RelPermalink }}{{ end }}
+  {{ $targets = merge $targets (dict .Language.Lang .RelPermalink) }}
 {{ end }}
-
-{{ if eq .Site.Language.Lang "en" }}
-  {{ if not $target }}{{ $target = "/" }}{{ end }}
-  <a class="lang-switch" href="{{ $target }}" data-pref-lang="ru">RU</a>
-{{ else }}
-  {{ if not $target }}{{ $target = "/en/" }}{{ end }}
-  <a class="lang-switch" href="{{ $target }}" data-pref-lang="en" title="{{ i18n "switchLang" }}">EN</a>
+{{ $fallbacks := dict "ru" "/" "en" "/en/" "zh" "/zh/" }}
+{{ $labels := dict "ru" "RU" "en" "EN" "zh" "中文" }}
+{{ range slice "ru" "en" "zh" }}
+  {{ $lang := . }}
+  {{ if eq $lang $current }}
+    <span class="lang-switch current">{{ index $labels $lang }}</span>
+  {{ else }}
+    <a class="lang-switch" href="{{ index $targets $lang | default (index $fallbacks $lang) }}" data-pref-lang="{{ $lang }}">{{ index $labels $lang }}</a>
+  {{ end }}
 {{ end }}

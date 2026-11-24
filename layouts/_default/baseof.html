@@ -7,7 +7,7 @@
 
 {{ partial "header.html" . }}
 
-{{ if eq .Language.Lang "en" }}{{ partial "deepl-note.html" . }}{{ end }}
+{{ if ne .Language.Lang "ru" }}{{ partial "deepl-note.html" . }}{{ end }}
 
 {{ if .IsHome }}{{ partial "hero.html" . }}{{ end }}
 

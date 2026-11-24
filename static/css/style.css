@@ -298,6 +298,8 @@ blockquote {
 
 .lang-switch:hover { color: var(--accent); }
 
+.lang-switch.current { color: var(--text); }
+
 .lang-banner {
   border-bottom: 1px solid var(--rule);
   padding: 0.6rem 0;

@@ -21,8 +21,9 @@
   var enURL = el.getAttribute("data-en-url");
   if (!enURL) return;
 
-  var path = location.pathname;
-  if (path === "/en" || path.slice(0, 4) === "/en/") return;
+  // Автоперенаправление только с русских страниц: /en/ и /zh/ —
+  // осознанный выбор посетителя (или уже сделанный редирект).
+  if (/^\/(en|zh)(\/|$)/.test(location.pathname)) return;
 
   if (read("lang-pref")) return;
   try { if (sessionStorage.getItem("geo-checked")) return; } catch (e) {}

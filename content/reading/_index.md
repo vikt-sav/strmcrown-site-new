@@ -51,6 +51,16 @@ lastmod: 2026-09-06
       </p>
       <a href="https://www.cis.upenn.edu/~jean/gbooks/geomath.html" target="_blank" class="resource-link">Открыть книгу →</a>
     </div>
+    <div class="book-card">
+      <div class="book-header">
+        <h3>Superintelligence: Paths, Dangers, Strategies</h3>
+        <p class="book-author">Nick Bostrom</p>
+      </div>
+      <div class="book-rating" role="img" aria-label="Оценка: 9 из 10">█████████▒</div>
+      <p class="book-review">
+        Книга вышла в 2014 году, но читать всё ещё интересно. Особенно понравился раздел про историю ИИ: лаконичный и ясный.
+      </p>
+    </div>
   </div>
   <!-- Правая колонка — Художка -->
   <div class="reading-column">

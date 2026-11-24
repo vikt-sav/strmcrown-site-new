@@ -1,0 +1,27 @@
+toggleTheme = "切换主题"
+deeplNote = "本页面由 DeepL 机器翻译。"
+authorName = "Viktor Savostyanov"
+heroSubtitle = "语言学家 · 高校教师 · ML 工程师"
+lastUpdate = "最后更新："
+lastUpdateSep = "·"
+skillsHeading = "技能"
+languagesHeading = "语言"
+langRuNative = "俄语 — 母语"
+minRead = "分钟阅读"
+words = "词"
+minShort = "分钟"
+
+["sec_science"]
+other = "科学"
+
+["sec_programs"]
+other = "项目"
+
+["sec_study"]
+other = "学习"
+
+["sec_reading"]
+other = "阅读"
+
+["sec_hacks-contests"]
+other = "竞赛"
