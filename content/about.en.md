@@ -5,7 +5,7 @@ date: 2026-07-15
 
 My name is Viktor Savostyanov.
 
-I work in software development, machine learning, and artificial intelligence research.
+I work in the fields of artificial agent communication, machine learning, and artificial intelligence research.
 
 Main interests:
 

@@ -1,10 +1,10 @@
 ---
 title: "Reading"
-description: "Books I&#x27;ve read and recommend. Or not."
+description: "Books I've read and recommend. Or not."
 lastmod: 2026-09-06
 ---
 
-Books I&#x27;ve read and recommend—or not.
+Books I've read and recommend—or not.
 
 <div class="reading-columns">
   <!-- Левая колонка — Техничка -->
@@ -47,9 +47,19 @@ Books I&#x27;ve read and recommend—or not.
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 10 из 10">██████████</div>
       <p class="book-review">
-        Over two thousand pages of mathematics for machine learning. I haven’t read it cover to cover; I’ve just skimmed certain sections.
+        Over two thousand pages of mathematics for machine learning. I didn’t read it cover to cover; I just looked at individual sections.
       </p>
       <a href="https://www.cis.upenn.edu/~jean/gbooks/geomath.html" target="_blank" class="resource-link">Open the book →</a>
+    </div>
+    <div class="book-card">
+      <div class="book-header">
+        <h3>Superintelligence: Paths, Dangers, Strategies</h3>
+        <p class="book-author">Nick Bostrom</p>
+      </div>
+      <div class="book-rating" role="img" aria-label="Оценка: 9 из 10">█████████▒</div>
+      <p class="book-review">
+        The book was published in 2014, but it’s still an interesting read. I especially liked the section on the history of AI: concise and clear.
+      </p>
     </div>
   </div>
   <!-- Правая колонка — Художка -->
@@ -62,12 +72,12 @@ Books I&#x27;ve read and recommend—or not.
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 8 из 10">████████▒▒</div>
       <p class="book-review">
-        A rather intense, though intriguing, book about an omnipotent AI that, through its “benevolent deeds,” turned life on Earth into a living hell.
+        A rather harsh, though intriguing, book about an omnipotent AI that, through its “benevolence,” turned life on Earth into a living hell.
       </p>
     </div>
     <div class="book-card">
       <div class="book-header">
-        <h3>Gödel, Escher, Bach: An Endless Garland</h3>
+        <h3>Gödel, Escher, Bach: An Infinite Garland</h3>
         <p class="book-author">Douglas Hofstadter</p>
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 8 из 10">████████▒▒</div>
@@ -172,7 +182,7 @@ Books I&#x27;ve read and recommend—or not.
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 9 из 10">█████████▒</div>
       <p class="book-review">
-        A biographical novel about a medieval healer. An intriguing blend of postmodern complexity, vibrant Russian spirituality, and academic rigor.
+        A biographical novel about a medieval healer. An interesting blend of postmodern complexity, vibrant Russian spirituality, and academic rigor.
       </p>
     </div>
     <div class="book-card">
@@ -192,7 +202,7 @@ Books I&#x27;ve read and recommend—or not.
       </div>
       <div class="book-rating" role="img" aria-label="Оценка: 9 из 10">█████████▒</div>
       <p class="book-review">
-        A ruthless Western about a 14-year-old boy in the company of outright outcasts and murderers. There are no good characters here, and some are downright terrifying.
+        A ruthless Western about a fourteen-year-old boy in the company of outright outcasts and murderers. There are no good characters here, and some are downright terrifying.
       </p>
     </div>
     <div class="book-card">
