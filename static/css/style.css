@@ -377,7 +377,9 @@ blockquote {
 
 .news-ticker {
   height: 21rem;
-  overflow: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 0.4rem 0;
@@ -390,7 +392,6 @@ blockquote {
 .ticker-track {
   display: flex;
   flex-direction: column;
-  transition: transform 0.6s ease;
 }
 
 .news-item {
@@ -687,7 +688,6 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { transition: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
