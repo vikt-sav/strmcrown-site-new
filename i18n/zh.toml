@@ -13,6 +13,9 @@ minShort = "分钟"
 
 analyticsPre = "本站使用 "
 analyticsPost = " 匿名统计：不使用 Cookie，不存储原始 IP。"
+newsHeading = "AI 动态"
+newsSource = "来源 →"
+newsMore = "全部动态 →"
 
 ["sec_science"]
 other = "科学"

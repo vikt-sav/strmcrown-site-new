@@ -19,7 +19,7 @@
 {{ end }}
 
 <section class="two-columns">
-  <div>
+  <div class="col-static">
     <h2 class="labelled-rule">{{ i18n "skillsHeading" }}</h2>
     <div class="skills-list">
       <div>Python</div>
@@ -30,9 +30,7 @@
       <div>RAG</div>
       <div>ETL Pipelines</div>
     </div>
-  </div>
 
-  <div>
     <h2 class="labelled-rule">{{ i18n "languagesHeading" }}</h2>
     <div class="skills-list">
       <div>{{ i18n "langRuNative" }}</div>
@@ -40,6 +38,24 @@
       <div>Deutsch — B1</div>
       <div>Français — B1</div>
     </div>
+  </div>
+
+  <div class="col-news">
+    <h2 class="labelled-rule">{{ i18n "newsHeading" }}</h2>
+    {{ $news := first 10 ((where .Site.RegularPages "Type" "news").ByDate.Reverse) }}
+    {{ with $news }}
+    <div class="news-ticker" id="news-ticker">
+      <div class="ticker-track">
+        {{ range . }}
+        <a class="news-item" href="{{ .Params.sourceUrl | default .RelPermalink }}" target="_blank" rel="noopener">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+          <span class="news-item-title">{{ .Title }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    <p class="news-more"><a href="{{ "news/" | relLangURL }}">{{ i18n "newsMore" }}</a></p>
+    {{ end }}
   </div>
 </section>
 

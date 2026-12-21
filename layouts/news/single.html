@@ -1,0 +1,24 @@
+{{ define "main" }}
+
+<article class="article">
+
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">{{ .Date.Format "02.01.2006" }}</div>
+  </header>
+
+  <div class="article-content">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.sourceUrl }}
+  <p>
+    <a href="{{ . }}" target="_blank" rel="noopener" class="resource-link">
+      {{ i18n "newsSource" }}
+    </a>
+  </p>
+  {{ end }}
+
+</article>
+
+{{ end }}
