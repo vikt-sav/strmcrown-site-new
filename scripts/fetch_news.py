@@ -212,9 +212,10 @@ def main() -> int:
                 created += 1
                 print(f"saved {path.name}")
 
-    if updates:
-        state_path.write_text(json.dumps({"offset": offset}) + "\n",
-                              encoding="utf-8")
+    # Always persist the state (even for an empty poll) so downstream
+    # automation can rely on the file existing.
+    state_path.write_text(json.dumps({"offset": offset}) + "\n",
+                          encoding="utf-8")
     print(f"done: {created} created, {updated} updated, {len(updates)} updates")
     return 0
 
