@@ -383,6 +383,10 @@ blockquote {
   padding: 0.4rem 0;
 }
 
+.two-columns .labelled-rule { margin-bottom: 0.6rem; }
+
+.col-static .skills-list { margin-bottom: 2.2rem; }
+
 .ticker-track {
   display: flex;
   flex-direction: column;
