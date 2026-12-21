@@ -1,7 +1,7 @@
 ---
 title: "Учёба"
 description: "Полезные курсы, материалы и ресурсы для самообучения"
-lastmod: 2026-09-06
+lastmod: 2026-12-21
 ---
 
 Полезные материалы, курсы и ресурсы.
@@ -14,6 +14,12 @@ lastmod: 2026-09-06
     <h3>AI Agents Security Week</h3>
     <p>Хороший интенсив от Школы анализа данных Яндекса по базовым вещам: промпт-инъекции, обход ограничений и прочее. Пришлось реально смотреть лекции, чтобы получить проходной балл.</p>
     <a href="https://lms.yandex.com/projects/profile/docs?id=c1e4956c-0c5a-4ae2-bdab-d5914e464b92" target="_blank" class="resource-link">Перейти к интенсиву →</a>
+  </div>
+
+  <div class="resource-card">
+    <h3>AI Analytics Week</h3>
+    <p>Интенсив Школы анализа данных Яндекса. Хороший выбор, учитывая, что практика применения ИИ в аналитике меняется буквально каждый месяц.</p>
+    <a href="https://lms.yandex.com/projects/profile/docs?id=20e8688d-7fbd-4805-bd35-683e4afb04a7" target="_blank" class="resource-link">Сертификат →</a>
   </div>
 
   <div class="resource-card">

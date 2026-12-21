@@ -1,7 +1,7 @@
 ---
 title: "Наука"
 description: "Научные публикации и исследования"
-lastmod: 2026-07-15
+lastmod: 2026-12-21
 ---
 
 Мои научные публикации и исследовательские проекты.
@@ -20,5 +20,18 @@ lastmod: 2026-07-15
     </p>
         <a href="https://elibrary.ru/item.asp?id=91725456" target="_blank" class="resource-link" style="margin-top: 16px;">
       Читать статью →
+    </a>
+  </div>
+
+  <div class="resource-card">
+    <div class="book-header">
+      <h3>Групповая проверка перевода ИИ-агентами: устойчивость консенсуса, уступки и их обоснования</h3>
+      <p class="book-author">Виктор Савостьянов — научный руководитель и соавтор • декабрь 2026</p>
+    </div>
+    <p class="book-review">
+      Доклад на IV Международной молодежной научной конференции «Технологии ИИ в науке и образовании» (МГУ имени М.В. Ломоносова, 8–9 декабря 2026).
+    </p>
+    <a href="https://confhub.ru/rus/event/10771/" target="_blank" class="resource-link" style="margin-top: 16px;">
+      Страница конференции →
     </a>
   </div>
