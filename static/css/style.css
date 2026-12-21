@@ -411,7 +411,18 @@ blockquote {
 
 .news-item-title {
   display: block;
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
   color: var(--text);
+}
+
+.news-item-summary {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .news-item:hover time { color: var(--accent); }

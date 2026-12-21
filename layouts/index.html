@@ -50,6 +50,7 @@
         <a class="news-item" href="{{ .Params.sourceUrl | default .RelPermalink }}" target="_blank" rel="noopener">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
           <span class="news-item-title">{{ .Title }}</span>
+          <span class="news-item-summary">{{ .Summary | plainify | strings.TrimSpace }}</span>
         </a>
         {{ end }}
       </div>
