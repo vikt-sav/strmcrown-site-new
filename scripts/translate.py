@@ -70,9 +70,18 @@ def restore(text: str, bag: list[str]) -> str:
 
 
 # DeepL is inconsistent with the latin spelling of the author's name;
-# force the canonical one after every translation.
+# force the canonical one after every translation. The Chinese entries
+# fix recurring DeepL mistakes (mistranslated paper title, agent
+# terminology, name spelling, supervisor wording) that would otherwise
+# reappear on every re-translation of the science section.
 NORMALIZE = [
     ("Victor Savostyanov", "Viktor Savostyanov"),
+    ("跨平台领域机器翻译质量评估",
+     "专业领域机器翻译质量的多智能体评估"),
+    ("跨代理", "多智能体"),
+    ("虚拟专家代理", "虚拟专家智能体"),
+    ("萨沃斯蒂亚诺夫", "萨沃斯季亚诺夫"),
+    ("科研负责人兼合著者", "指导教师兼合著者"),
 ]
 
 
