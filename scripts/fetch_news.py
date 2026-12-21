@@ -23,6 +23,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -42,11 +44,20 @@ TRANSLIT = {
 def api(token: str, method: str, **params) -> list:
     query = urllib.parse.urlencode(params, doseq=True)
     url = f"https://api.telegram.org/bot{token}/{method}?{query}"
-    with urllib.request.urlopen(url, timeout=30) as response:
-        data = json.load(response)
-    if not data.get("ok"):
-        raise RuntimeError(f"Telegram API error: {data}")
-    return data["result"]
+    # Connection resets during TLS handshake happen sporadically on
+    # CI runners; retry network-level failures, propagate API errors.
+    last_error: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                data = json.load(response)
+            if not data.get("ok"):
+                raise RuntimeError(f"Telegram API error: {data}")
+            return data["result"]
+        except (urllib.error.URLError, ConnectionError) as exc:
+            last_error = exc
+            time.sleep(3 * (attempt + 1))
+    raise last_error
 
 
 def entity_text(text: str, entity: dict) -> str | None:
