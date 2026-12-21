@@ -618,6 +618,12 @@ blockquote {
 
 .site-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
+.site-footer .fine-print {
+  margin: 0.35rem 0 0;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */

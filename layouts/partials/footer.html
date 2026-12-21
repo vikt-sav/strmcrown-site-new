@@ -1,5 +1,9 @@
 <footer class="site-footer">
   <div class="container">
     © {{ now.Year }} {{ .Site.Title }} · <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+    <p class="fine-print">
+      {{ i18n "analyticsPre" }}
+      <a href="https://umami.is/docs/collect-data" target="_blank" rel="noopener">Umami</a>{{ i18n "analyticsPost" }}
+    </p>
   </div>
 </footer>

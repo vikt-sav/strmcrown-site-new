@@ -12,6 +12,9 @@ minRead = "min read"
 words = "words"
 minShort = "min"
 
+analyticsPre = "This site uses anonymous analytics via"
+analyticsPost = " — no cookies, no raw IP storage."
+
 ["sec_science"]
 other = "Science"
 

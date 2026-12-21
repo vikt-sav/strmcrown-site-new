@@ -12,6 +12,9 @@ minRead = "мин чтения"
 words = "слов"
 minShort = "мин"
 
+analyticsPre = "Сайт использует анонимную статистику"
+analyticsPost = " — без cookie и без хранения IP."
+
 ["sec_science"]
 other = "Наука"
 

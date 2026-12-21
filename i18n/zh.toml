@@ -11,6 +11,9 @@ minRead = "分钟阅读"
 words = "词"
 minShort = "分钟"
 
+analyticsPre = "本站使用 "
+analyticsPost = " 匿名统计：不使用 Cookie，不存储原始 IP。"
+
 ["sec_science"]
 other = "科学"
 
