@@ -1,7 +1,7 @@
 ---
 title: "Education"
 description: "Useful courses, materials, and resources for self-study"
-lastmod: 2026-09-06
+lastmod: 2026-12-21
 ---
 
 Helpful materials, courses, and resources.
@@ -12,13 +12,19 @@ Helpful materials, courses, and resources.
 
   <div class="resource-card">
     <h3>AI Agents Security Week</h3>
-    <p>A great intensive course from Yandex Data Analysis School covering the basics: prompt injection, bypassing restrictions, and more. I actually had to watch the lectures to pass.</p>
+    <p>A great intensive course from Yandex’s School of Data Analysis covering the basics: prompt injection, bypassing restrictions, and more. I actually had to watch the lectures to pass.</p>
     <a href="https://lms.yandex.com/projects/profile/docs?id=c1e4956c-0c5a-4ae2-bdab-d5914e464b92" target="_blank" class="resource-link">Go to the intensive course →</a>
   </div>
 
   <div class="resource-card">
+    <h3>AI Analytics Week</h3>
+    <p>A course from the Yandex School of Data Analysis. A good choice, considering that the practical application of AI in analytics changes literally every month.</p>
+    <a href="https://lms.yandex.com/projects/profile/docs?id=20e8688d-7fbd-4805-bd35-683e4afb04a7" target="_blank" class="resource-link">Certificate →</a>
+  </div>
+
+  <div class="resource-card">
     <h3>Prompt Engineering</h3>
-    <p>A course from the RTK IT School. By the start of the course, I already knew practically all the material, but a review never hurts.</p>
+    <p>A course from the RTK IT School. By the time the course started, I already knew practically all the material, but a refresher never hurts.</p>
   </div>
 
 </div>

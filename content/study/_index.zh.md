@@ -1,7 +1,7 @@
 ---
 title: "学习"
 description: "有用的课程、学习资料和自学资源"
-lastmod: 2026-09-06
+lastmod: 2026-12-21
 ---
 
 有用的资料、课程和资源。
@@ -17,8 +17,14 @@ lastmod: 2026-09-06
   </div>
 
   <div class="resource-card">
+    <h3>AI 分析周</h3>
+    <p>Yandex数据分析学院举办的强化课程。考虑到人工智能在分析领域的应用实践几乎每月都在变化，这是一个不错的选择。</p>
+    <a href="https://lms.yandex.com/projects/profile/docs?id=20e8688d-7fbd-4805-bd35-683e4afb04a7" target="_blank" class="resource-link">证书 →</a>
+  </div>
+
+  <div class="resource-card">
     <h3>提示词工程</h3>
-    <p>这是RTK IT学校开设的课程。开课时我几乎已经掌握了所有内容，但复习一下总是有益无害。</p>
+    <p>由RTK IT学校开设的课程。开课时我几乎已经掌握了所有内容，但复习一下总是有益无害。</p>
   </div>
 
 </div>
