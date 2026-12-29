@@ -1,7 +1,7 @@
 ---
 title: "Education"
 description: "Useful courses, materials, and resources for self-study"
-lastmod: 2026-12-21
+lastmod: 2026-12-29
 ---
 
 Helpful materials, courses, and resources.
@@ -24,18 +24,12 @@ Helpful materials, courses, and resources.
 
   <div class="resource-card">
     <h3>Prompt Engineering</h3>
-    <p>A course from the RTK IT School. By the time the course started, I already knew practically all the material, but a refresher never hurts.</p>
+    <p>A course from the RTK IT School. By the time the course started, I already knew almost all the material, but a refresher never hurts.</p>
   </div>
-
-</div>
-
-<h2 class="labelled-rule">In progress</h2>
-
-<div class="resources-grid">
 
   <div class="resource-card">
     <h3>Yandex Practicum: Data Science</h3>
-    <p>My main curriculum for now.</p>
+    <p>A solid, fairly comprehensive course: SQL, Python, math, ML, statistics, A/B testing. Fortunately, I’d already started studying many of the topics before the course began, which made things easier.</p>
   </div>
 
 </div>
@@ -46,7 +40,7 @@ Helpful materials, courses, and resources.
 
   <div class="resource-card">
     <h3>CS50: Introduction to Programming</h3>
-    <p>One of the world’s best introductory courses from Harvard. Programming languages, data structures, memory, and much more.</p>
+    <p>One of the best introductory courses in the world, from Harvard. Programming languages, data structures, memory, and much more.</p>
     <a href="https://cs50.harvard.edu/x/2024/" target="_blank" class="resource-link">Go to the course →</a>
   </div>
 

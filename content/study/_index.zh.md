@@ -1,7 +1,7 @@
 ---
 title: "学习"
 description: "有用的课程、学习资料和自学资源"
-lastmod: 2026-12-21
+lastmod: 2026-12-29
 ---
 
 有用的资料、课程和资源。
@@ -27,15 +27,9 @@ lastmod: 2026-12-21
     <p>由RTK IT学校开设的课程。开课时我几乎已经掌握了所有内容，但复习一下总是有益无害。</p>
   </div>
 
-</div>
-
-<h2 class="labelled-rule">正在学习中</h2>
-
-<div class="resources-grid">
-
   <div class="resource-card">
-    <h3>Yandex实践课程：数据科学</h3>
-    <p>目前的主要学习计划。</p>
+    <h3>Yandex 实践课程：数据科学</h3>
+    <p>这是一门扎实且内容相当全面的课程：涵盖SQL、Python、数学、机器学习、统计学和A/B测试。幸运的是，许多主题我在课程开始前就已经开始学习了，因此学习起来更轻松一些。</p>
   </div>
 
 </div>
@@ -70,7 +64,7 @@ lastmod: 2026-12-21
 
   <div class="resource-card">
     <h3>面向学生的提示</h3>
-    <p>Yandex Praktikum 推出的关于高效运用人工智能的免费课程。</p>
+    <p>来自Yandex Praktikum的免费课程，教你如何高效运用人工智能。</p>
     <a href="https://start.practicum.yandex/courses/ai-basics-for-university-students?from=catalog" target="_blank" class="resource-link">前往课程 →</a>
   </div>
 
