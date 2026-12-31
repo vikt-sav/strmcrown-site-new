@@ -1,0 +1,19 @@
+{{/* Число скачиваний PDF с релиза GitHub. Значение зашивается в
+     страницу при сборке (данные — data/downloads.json, обновляется
+     в CI перед сборкой), поэтому браузер никуда не ходит. */}}
+{{ $n := 0 }}
+{{ with .Page.Site.Data.downloads }}
+  {{ $n = index . "essay_vol1" }}
+{{ end }}
+{{ if gt $n 0 }}
+  {{ if eq .Page.Site.Language.Lang "ru" }}
+    {{ $mod10 := mod $n 10 }}{{ $mod100 := mod $n 100 }}
+    {{ $word := "раз" }}
+    {{ if and (ge $mod10 2) (le $mod10 4) (or (lt $mod100 12) (gt $mod100 14)) }}{{ $word = "раза" }}{{ end }}
+    <span class="dl-count"> · скачан {{ $n }} {{ $word }}</span>
+  {{ else if eq .Page.Site.Language.Lang "zh" }}
+    <span class="dl-count"> · 已下载 {{ $n }} 次</span>
+  {{ else }}
+    <span class="dl-count"> · downloaded {{ $n }} times</span>
+  {{ end }}
+{{ end }}

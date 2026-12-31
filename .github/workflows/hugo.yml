@@ -5,6 +5,10 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Ежедневный ребилд: обновляет счётчик скачиваний релизного PDF,
+  # даже если других изменений на сайте не было.
+  schedule:
+    - cron: "23 5 * * *"
 
 permissions:
   contents: write
@@ -53,6 +57,22 @@ jobs:
             git commit -m "chore: refresh DeepL translations [skip ci]"
             git push
           fi
+
+      # Bakes the PDF download count (GitHub counts release asset
+      # downloads) into data/downloads.json, consumed by the dlcount
+      # shortcode. On API failure writes an empty object: the counter
+      # label just stays hidden.
+      - name: Fetch download counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "User-Agent: site-build" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/essay-vol1" \
+            | jq '{essay_vol1: (.assets[]? | select(.name=="essay-vol1-history.pdf") | .download_count)}' \
+            > data/downloads.json \
+            || echo '{}' > data/downloads.json
+          cat data/downloads.json
 
       - name: Build
         run: hugo --gc --minify
