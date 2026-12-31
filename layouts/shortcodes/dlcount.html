@@ -2,7 +2,7 @@
      страницу при сборке (данные — data/downloads.json, обновляется
      в CI перед сборкой), поэтому браузер никуда не ходит. */}}
 {{ $n := 0 }}
-{{ with .Page.Site.Data.downloads }}
+{{ with hugo.Data.downloads }}
   {{ $n = index . "essay_vol1" }}
 {{ end }}
 {{ if gt $n 0 }}
