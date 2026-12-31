@@ -47,6 +47,6 @@ lastmod: 2026-12-31
       本文探讨了关于普遍语法、语言完备性与可计算性及其与认识论、机器翻译和人工智能之间联系的思想演变史。哥德尔与乔姆斯基之间的对话激发了笔者对这一主题的研究兴趣。 文件为英文。付费神经网络模型可一次性完成翻译，若使用免费模型，建议将文件分割为三部分处理。本文件由GPT-6.3 Astra和GLM 5.3 Flash协助编译排版。
     </p>
     <a href="https://github.com/vikt-sav/strmcrown-site-new/releases/download/essay-vol1/essay-vol1-history.pdf" class="resource-link" style="margin-top: 16px;">
-      下载PDF，2.3 MB{{&lt; dlcount &gt;}} →
+      下载PDF，2.3 MB{{< dlcount >}} →
     </a>
   </div>

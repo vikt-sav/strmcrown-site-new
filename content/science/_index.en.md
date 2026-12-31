@@ -47,6 +47,6 @@ My academic publications and research projects.
       An essay on the history of thinking about universal grammar, the completeness and computability of language, and the connection between these issues and epistemology, machine translation, and AI. A conversation between Gödel and Chomsky served as the impetus for exploring this topic. The file is in English. A paid neural network can translate it in one go; for free models, it’s better to split the file into three parts. The file was compiled and formatted using GPT-6.3 Astra and GLM 5.3 Flash.
     </p>
     <a href="https://github.com/vikt-sav/strmcrown-site-new/releases/download/essay-vol1/essay-vol1-history.pdf" class="resource-link" style="margin-top: 16px;">
-      Download PDF, 2.3 MB{{&lt; dlcount &gt;}} →
+      Download PDF, 2.3 MB{{< dlcount >}} →
     </a>
   </div>

@@ -33,6 +33,9 @@ PH_RE = re.compile(r"<deepl-ph(\d+)>")
 PH_CLOSE_RE = re.compile(r"</deepl-ph\d+>")
 TRANS_FILE_RE = re.compile(r"\.(" + "|".join(TARGET_LANGS) + r")\.md$")
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+# Hugo shortcodes ({{< ... >}} / {{% ... %}}): DeepL escapes the angle
+# brackets, which turns them into dead text — protect like code.
+SHORTCODE_RE = re.compile(r"\{\{[<%].*?[%>]\}\}")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_LINK_URL_RE = re.compile(r"\]\(([^)\s]+)\)")
 # Bare URLs, but not inside HTML attributes ("href=..." stays intact:
@@ -54,6 +57,7 @@ def protect(text: str) -> tuple[str, list[str]]:
         return f"<deepl-ph{len(bag) - 1}>"
 
     text = FENCE_RE.sub(keep, text)
+    text = SHORTCODE_RE.sub(keep, text)
     text = INLINE_CODE_RE.sub(keep, text)
     text = MD_LINK_URL_RE.sub(lambda m: "](" + keep(m.group(1)) + ")", text)
     text = BARE_URL_RE.sub(keep, text)
