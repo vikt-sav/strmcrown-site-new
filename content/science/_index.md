@@ -1,7 +1,7 @@
 ---
 title: "Наука"
 description: "Научные публикации и исследования"
-lastmod: 2026-12-21
+lastmod: 2026-12-31
 ---
 
 Мои научные публикации и исследовательские проекты.
@@ -33,5 +33,18 @@ lastmod: 2026-12-21
     </p>
     <a href="https://confhub.ru/rus/event/10771/" target="_blank" class="resource-link" style="margin-top: 16px;">
       Страница конференции →
+    </a>
+  </div>
+
+  <div class="resource-card">
+    <div class="book-header">
+      <h3>Универсальная грамматика, полнота и вычислимость языка: история размышлений (эссе, т. 1)</h3>
+      <p class="book-author">Виктор Савостьянов • эссе • 2026</p>
+    </div>
+    <p class="book-review">
+      Эссе по истории размышлений об универсальной грамматике, полноте и вычислимости языка и связи этих вопросов с эпистемологией, машинным переводом и ИИ. Стимулом к изучению темы стал разговор между Гёделем и Чомски. Файл собран и свёрстан с помощью GPT-6.3 Astra и GLM 5.3 Flash.
+    </p>
+    <a href="/files/essay-vol1-history.pdf" download class="resource-link" style="margin-top: 16px;">
+      Скачать PDF, 2,3 МБ →
     </a>
   </div>
