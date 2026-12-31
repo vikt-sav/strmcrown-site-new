@@ -7,7 +7,8 @@
   var span = document.querySelector("[data-download-count]");
   if (!span) return;
 
-  var lang = (document.documentElement.getAttribute("lang") || "ru").slice(0, 2);
+  var CACHE_KEY = "dl-essay-vol1";
+  var CACHE_TTL = 5 * 60 * 1000; // 5 минут
 
   function ruPlural(n) {
     var mod10 = n % 10, mod100 = n % 100;
@@ -23,17 +24,39 @@
     return " · downloaded " + n + " times";
   }
 
-  fetch("https://api.github.com/repos/vikt-sav/strmcrown-site-new/releases/tags/essay-vol1")
+  var lang = (document.documentElement.getAttribute("lang") || "ru").slice(0, 2);
+
+  function render(n) {
+    if (typeof n === "number" && n >= 0) span.textContent = label(n);
+  }
+
+  try {
+    var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.t < CACHE_TTL) {
+      render(cached.n);
+      return;
+    }
+  } catch (e) {}
+
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, 4000);
+
+  fetch("https://api.github.com/repos/vikt-sav/strmcrown-site-new/releases/tags/essay-vol1",
+        { signal: controller.signal })
     .then(function (r) { return r.json(); })
     .then(function (release) {
+      clearTimeout(timer);
       var assets = release.assets || [];
       for (var i = 0; i < assets.length; i++) {
         if (assets[i].name === "essay-vol1-history.pdf") {
-          var text = label(assets[i].download_count);
-          if (text) span.textContent = text;
+          render(assets[i].download_count);
+          try {
+            sessionStorage.setItem(CACHE_KEY,
+              JSON.stringify({ n: assets[i].download_count, t: Date.now() }));
+          } catch (e) {}
           break;
         }
       }
     })
-    .catch(function () {});
+    .catch(function () { clearTimeout(timer); });
 })();

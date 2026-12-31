@@ -59,6 +59,16 @@
   <script defer src="/js/ticker.js"></script>
   <script defer src="/js/downloads.js"></script>
 
-  <script defer src="https://cloud.umami.is/script.js"
-          data-website-id="9e39dd1c-91fa-410a-aa1f-a16b5bf6f7f2"></script>
+  {{/* Umami подключается после события load: из РФ маршрут до
+       cloud.umami.is бывает медленным, и defer-скрипт подвешивал
+       индикатор загрузки страницы. На сбор статистики это не влияет. */}}
+  <script>
+    window.addEventListener("load", function () {
+      var s = document.createElement("script");
+      s.defer = true;
+      s.src = "https://cloud.umami.is/script.js";
+      s.setAttribute("data-website-id", "9e39dd1c-91fa-410a-aa1f-a16b5bf6f7f2");
+      document.head.appendChild(s);
+    });
+  </script>
 </head>
