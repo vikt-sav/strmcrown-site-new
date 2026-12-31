@@ -1,7 +1,7 @@
 ---
 title: "Science"
 description: "Scientific Publications and Research"
-lastmod: 2026-12-21
+lastmod: 2026-12-31
 ---
 
 My academic publications and research projects.
@@ -35,5 +35,18 @@ My academic publications and research projects.
     </p>
     <a href="https://confhub.ru/rus/event/10771/" target="_blank" class="resource-link" style="margin-top: 16px;">
       Conference page →
+    </a>
+  </div>
+
+  <div class="resource-card">
+    <div class="book-header">
+      <h3>Universal Grammar, Completeness, and Computability of Language: A History of Thought (Essay, Vol. 1)</h3>
+      <p class="book-author">Viktor Savostyanov • essay • 2026</p>
+    </div>
+    <p class="book-review">
+      An essay on the history of thought regarding universal grammar, the completeness and computability of language, and the connection between these issues and epistemology, machine translation, and AI. A conversation between Gödel and Chomsky served as the impetus for exploring this topic. The file was compiled and typeset using GPT-6.3 Astra and GLM 5.3 Flash.
+    </p>
+    <a href="/files/essay-vol1-history.pdf" download class="resource-link" style="margin-top: 16px;">
+      Download PDF, 2.3 MB →
     </a>
   </div>

@@ -1,7 +1,7 @@
 ---
 title: "科学"
 description: "学术出版物与研究"
-lastmod: 2026-12-21
+lastmod: 2026-12-31
 ---
 
 我的学术论文和研究项目。
@@ -35,5 +35,18 @@ lastmod: 2026-12-21
     </p>
     <a href="https://confhub.ru/rus/event/10771/" target="_blank" class="resource-link" style="margin-top: 16px;">
       会议页面 →
+    </a>
+  </div>
+
+  <div class="resource-card">
+    <div class="book-header">
+      <h3>通用语法、语言的完备性与可计算性：思考史（随笔，第1卷）</h3>
+      <p class="book-author">维克多·萨沃斯季亚诺夫 • 随笔 • 2026</p>
+    </div>
+    <p class="book-review">
+      本文探讨了关于普遍语法、语言完备性与可计算性及其与认识论、机器翻译和人工智能之间联系的思想发展史。哥德尔与乔姆斯基之间的对话激发了笔者对这一主题的研究兴趣。 本文件由GPT-6.3 Astra和GLM 5.3 Flash生成并排版。
+    </p>
+    <a href="/files/essay-vol1-history.pdf" download class="resource-link" style="margin-top: 16px;">
+      下载PDF，2.3 MB →
     </a>
   </div>
