@@ -44,9 +44,10 @@ lastmod: 2026-12-31
       <p class="book-author">维克多·萨沃斯季亚诺夫 • 随笔 • 2026</p>
     </div>
     <p class="book-review">
-      本文探讨了关于普遍语法、语言完备性与可计算性及其与认识论、机器翻译和人工智能之间联系的思想发展史。哥德尔与乔姆斯基之间的对话激发了笔者对这一主题的研究兴趣。 本文件由GPT-6.3 Astra和GLM 5.3 Flash生成并排版。
+      本文探讨了关于普遍语法、语言完备性与可计算性及其与认识论、机器翻译和人工智能之间联系的思想发展史。哥德尔与乔姆斯基之间的对话激发了笔者对这一主题的研究兴趣。 文件为英文版。付费神经网络模型可一次性完成翻译，若使用免费模型，建议将文件分割为三部分处理。本文件由GPT-6.3 Astra和GLM 5.3 Flash协助整理并排版。
     </p>
-    <a href="/files/essay-vol1-history.pdf" download class="resource-link" style="margin-top: 16px;">
-      下载PDF，2.3 MB →
+    <a href="https://github.com/vikt-sav/strmcrown-site-new/releases/download/essay-vol1/essay-vol1-history.pdf" class="resource-link" style="margin-top: 16px;">
+      下载PDF，2.3 MB<span data-download-count></span>
+      →
     </a>
   </div>

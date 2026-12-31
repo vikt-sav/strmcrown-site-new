@@ -44,9 +44,10 @@ My academic publications and research projects.
       <p class="book-author">Viktor Savostyanov • essay • 2026</p>
     </div>
     <p class="book-review">
-      An essay on the history of thought regarding universal grammar, the completeness and computability of language, and the connection between these issues and epistemology, machine translation, and AI. A conversation between Gödel and Chomsky served as the impetus for exploring this topic. The file was compiled and typeset using GPT-6.3 Astra and GLM 5.3 Flash.
+      An essay on the history of thinking about universal grammar, the completeness and computability of language, and the connection between these issues and epistemology, machine translation, and AI. A conversation between Gödel and Chomsky served as the impetus for exploring this topic. The file is in English. A paid neural network will translate it in one go; for free models, it’s better to split the file into three parts. The file was compiled and formatted using GPT-6.3 Astra and GLM 5.3 Flash.
     </p>
-    <a href="/files/essay-vol1-history.pdf" download class="resource-link" style="margin-top: 16px;">
-      Download PDF, 2.3 MB →
+    <a href="https://github.com/vikt-sav/strmcrown-site-new/releases/download/essay-vol1/essay-vol1-history.pdf" class="resource-link" style="margin-top: 16px;">
+      Download PDF, 2.3 MB<span data-download-count></span>
+      →
     </a>
   </div>
