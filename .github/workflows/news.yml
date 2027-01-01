@@ -29,12 +29,33 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python3 scripts/fetch_news.py
 
+      # Refreshes the PDF download counter between deploys: if the
+      # count changed since the last build, a rebuild is dispatched.
+      - name: Refresh download counts
+        id: counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "User-Agent: site-build" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/essay-vol1" \
+            | jq '{essay_vol1: (.assets[]? | select(.name=="essay-vol1-history.pdf") | .download_count)}' \
+            > data/downloads.json.new \
+            || echo '{}' > data/downloads.json.new
+          if [ -f data/downloads.json ] && diff -q data/downloads.json data/downloads.json.new >/dev/null; then
+            rm data/downloads.json.new
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            mv data/downloads.json.new data/downloads.json
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit new news
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content/news .news-state.json
+          git add -A content/news .news-state.json data/downloads.json
           if git diff --cached --quiet; then
             echo "No new posts"
             echo "committed=false" >> "$GITHUB_OUTPUT"
@@ -48,6 +69,12 @@ jobs:
       # workflow's push event, so dispatch it explicitly.
       - name: Trigger deploy
         if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hugo.yml --ref main
+
+      - name: Redeploy on count change
+        if: steps.counts.outputs.changed == 'true' && steps.commit.outputs.committed == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run hugo.yml --ref main
